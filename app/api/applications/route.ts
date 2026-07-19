@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { applicationSchema } from "@/lib/validation";
+import { saveApplication } from "@/lib/db";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -27,8 +28,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Сохранение валидной заявки в SQLite подключается в Фазе 8 —
-    // здесь заявка уже прошла единственный источник истины (Zod-схему).
+    await saveApplication(result.data);
 
     return NextResponse.json(
       { ok: true, message: "Заявка принята" },

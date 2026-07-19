@@ -184,7 +184,6 @@ export default function Home() {
               указанному контакту.
             </p>
 
-            {/* Валидация и отправка на API-роут — Фаза 7a/7b, здесь не реализуются. */}
             <ApplicationForm />
           </div>
         </Container>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import ApplicationForm from "@/components/ApplicationForm";
+import FaqAccordion from "@/components/FaqAccordion";
 
 const badges = [
   "Микрогрант до $15,000",
@@ -148,19 +149,9 @@ export default function Home() {
           <h2 className="mb-8 text-2xl font-semibold text-zinc-900">
             Частые вопросы
           </h2>
-          <div className="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white">
-            {faqs.map((faq) => (
-              <div
-                key={faq.q}
-                className="flex flex-col gap-2 p-6 sm:flex-row sm:gap-8"
-              >
-                <h3 className="w-full shrink-0 font-medium text-zinc-900 sm:w-64">
-                  {faq.q}
-                </h3>
-                <p className="text-zinc-600">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion
+            items={faqs.map((faq) => ({ question: faq.q, answer: faq.a }))}
+          />
         </Container>
       </section>
 
